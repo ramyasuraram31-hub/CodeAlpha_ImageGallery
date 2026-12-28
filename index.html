@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="style.css">
+    <title>My Image Gallery</title>
+</head>
+<body>
+<div id="lightbox" class="lightbox">
+    <span class="close">&times;</span>
+    <button id="prev">❮</button>
+    <img id="lightbox-img">
+    <button id="next">❯</button>
+</div>
+
+    <h1>My Image Gallery</h1>
+    <p>Welcome to my beautiful image gallery!</p>
+    <div class="gallery">
+    <img src="https://picsum.photos/id/1015/1200/800" alt="Nature">
+    <img src="https://picsum.photos/id/1016/1200/800" alt="Mountain">
+    <img src="https://picsum.photos/id/1018/1200/800" alt="Forest">
+    <img src="https://picsum.photos/id/1020/1200/800" alt="Landscape">
+</div>
+<script>
+const images = document.querySelectorAll(".gallery img");
+const lightbox = document.getElementById("lightbox");
+const lightboxImg = document.getElementById("lightbox-img");
+const close = document.querySelector(".close");
+const prev = document.getElementById("prev");
+const next = document.getElementById("next");
+
+let currentIndex = 0;
+
+function showImage(index) {
+    currentIndex = (index + images.length) % images.length;
+    lightboxImg.src = images[currentIndex].src;
+    lightbox.style.display = "flex";
+}
+
+images.forEach((img, index) => {
+    img.addEventListener("click", () => showImage(index));
+});
+
+prev.addEventListener("click", () => {
+    showImage(currentIndex - 1);
+});
+
+next.addEventListener("click", () => {
+    showImage(currentIndex + 1);
+});
+
+close.addEventListener("click", () => {
+    lightbox.style.display = "none";
+});
+
+document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") {
+        lightbox.style.display = "none";
+    }
+});
+</script>
+</body>
+</html>
